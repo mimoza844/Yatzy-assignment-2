@@ -1,4 +1,4 @@
-# Assignment 2: *the name of your group*
+# Assignment 2: *Group 4*
 
 <!--
 The group's report: 1–2 pages, in your own words. Keep the headings, and replace each comment with your text.
@@ -6,11 +6,12 @@ Write as you go: notes from each phase are much easier to turn into a report tha
 each phase asks you to note down.
 -->
 
-| Member | Part |
-|---|---|
-| *name* | *scoring, game or app* |
-| *name* | |
-| *name* | |
+
+| Member    | Part       |
+|-----------|------------|
+| *Dominik* | *Scoring*  |
+| *Darius*  | *Game*     |
+| *Mimoza*  | *App*      |
 
 ## What we found
 
@@ -19,6 +20,43 @@ Phase 1. The code as you got it: the four layers (scoring, dice, state, user int
 one is, the smells you found (by name, with the line), what makes the code hard to test, and
 the bugs you found by playing and by reading.
 -->
+***Layers***
+
+Underneath you can find the four different classes and which methods currently handles them.
+
+* Scoring - `calc()`, `action_score()`, `show()`, `old_bonus()`
+* Dice - `__init__()`, `new_game()`, `action_roll()`, `action_hold()`, `action_score()`
+* Game state - `__init__()`, `new_game()`, `action_roll()`, `action_hold()`, `action_score()`
+* User interface - `compose()`, `on_mount()`, `new_game()`, `action_roll()`, `action_hold()`, `action_score()`, `show()`, `on_data_table_row_selected()`
+
+All methods are present in multiple classes except `calc()`
+
+--------------------------------------------------------------------
+
+***Smells***
+
+`__init__()`
+
+Has poorly written variable names which affects readability in a negative way and leaves room for confusion.
+`100-105`
+
+`calc()`
+
+A long method with al lot of if statements that affects readability, flexibility and testability, there simply is to much logic in one place.
+`177-236`
+
+`app.py`
+
+The entire `app.py` can be considered a God Class, as it handles far too much logic and has too many responsibilities. There are several additional methods that could be mentioned, but we have chosen to list only two examples before concluding that the overall program is poorly structured.
+
+--------------------------------------------------------------------
+
+***What makes it hard to test***
+
+Our guess would be 
+
+
+
 
 ## How we worked
 
