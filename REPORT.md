@@ -31,13 +31,13 @@ Underneath you can find the four different classes and which methods currently h
 
 All methods are present in multiple classes except `calc()`
 
---------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ***Smells***
 
 `__init__()`
 
-Has poorly written variable names which affects readability in a negative way and leaves room for confusion.
+Has poorly written variable names which affects readability in a negative way and leaves room for confusion, also the same code is repeated when initializing and restarting the game. If the initialization needs to be changed, the changes must be made in multiple places.
 `100-105`
 
 `calc()`
@@ -47,16 +47,35 @@ A long method with al lot of if statements that affects readability, flexibility
 
 `app.py`
 
-The entire `app.py` can be considered a God Class, as it handles far too much logic and has too many responsibilities. There are several additional methods that could be mentioned, but we have chosen to list only two examples before concluding that the overall program is poorly structured.
+The entire `app.py` is a God Class because it handles far too much logic and has too many responsibilities. 
+`81-348`
 
---------------------------------------------------------------------
+`bonus_calculation()`
+
+The bonus calculation is repeated in different parts of the code, the conditions are also inconsistent as some use >63 while others use >=63. This can lead to incorrect results.
+`249,325,348`
+
+`new_game()`
+
+Just like in `__init__()` the same code is repeated when initializing and restarting the game. If the initialization needs to be changed, the changes must be made in multiple places.
+`137-141`
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ***What makes it hard to test***
 
-Our guess would be 
+The code does not have a clear separation of responsibilities. Scoring rules, dice, game state and the user interface are tightly connected within the same class, making it hard to test individual parts of the program.
 
+Also, the dice values are randomly generated, making the results unpredictable and difficult to test.
 
+Regarding testing and evaluating whether the program calculates the score correctly, we could use predefined dice values during testing and compare the expected result with the actual result.
 
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+***The bugs***
+
+We found one bug while playing the game and another while reviewing the code. The first bug was easy to identify because the game always returned the lowest value of a pair, even though it was supposed to return the highest value when two pairs were present. The second bug was a little more difficult to reproduce while playing the game, as it only occurred when the score was exactly 63. However, we were able to identify it by reviewing the code.
 
 ## How we worked
 
