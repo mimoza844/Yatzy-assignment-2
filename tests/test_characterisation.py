@@ -142,6 +142,7 @@ def test_scoring_before_rolling(play):
     assert screen.scores["Chance"] == ""
     assert screen.status == "Roll the dice first."
 
+
 # testing holding after the last roll is refused.
 def test_holding_after_last_roll(play):
     screen = play([1, 2, 3, 4, 5, 2, 3, 4, 5, 6, 6, 6, 6, 6, 6], roll() + roll() + roll() + hold(1))
@@ -159,176 +160,200 @@ def test_choosing_same_category_twice(play):
     assert screen.scores["Chance"] == "15"
     assert screen.status == "Chance is already used. Choose another category."
 
+
 # Testing One pair--------------------------------------------------------------
 def test_one_pair(play):
-    screen = play([3,2,5,6,3], roll() + choose("One pair"))
+    screen = play([3, 2, 5, 6, 3], roll() + choose("One pair"))
     assert screen.scores["One pair"] == "6"
 
-    screen = play([3,2,5,5,3], roll() + choose("One pair"))
+    screen = play([3, 2, 5, 5, 3], roll() + choose("One pair"))
     assert screen.scores["One pair"] == "6"
 
-    screen = play([2,2,2,5,5], roll() + choose("One pair"))
+    screen = play([2, 2, 2, 5, 5], roll() + choose("One pair"))
     assert screen.scores["One pair"] == "4"
 
-    screen = play([1,1,1,1,1], roll() + choose("One pair"))
+    screen = play([1, 1, 1, 1, 1], roll() + choose("One pair"))
     assert screen.scores["One pair"] == "2"
 
-    screen = play([5,2,5,5,5], roll() + choose("One pair"))
+    screen = play([5, 2, 5, 5, 5], roll() + choose("One pair"))
     assert screen.scores["One pair"] == "10"
-#-------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------
+
 
 # Testing Two pair--------------------------------------------------------------
 def test_two_pairs(play):
-    screen = play([3,2,5,3,2], roll() + choose("Two pairs"))
+    screen = play([3, 2, 5, 3, 2], roll() + choose("Two pairs"))
     assert screen.scores["Two pairs"] == "10"
 
-    screen = play ([5,5,6,3,6], roll() + choose("Two pairs"))
+    screen = play([5, 5, 6, 3, 6], roll() + choose("Two pairs"))
     assert screen.scores["Two pairs"] == "22"
 
-    screen = play([6,6,6,6,6], roll() + choose("Two pairs"))
+    screen = play([6, 6, 6, 6, 6], roll() + choose("Two pairs"))
     assert screen.scores["Two pairs"] == "24"
 
-    screen = play([4,4,4,2,2], roll() + choose("Two pairs"))
+    screen = play([4, 4, 4, 2, 2], roll() + choose("Two pairs"))
     assert screen.scores["Two pairs"] == "12"
-#-------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------
+
 
 # Testing Three of a kind-------------------------------------------------------
 def test_three_of_a_kind(play):
-    screen = play([3,3,3,4,2], roll() + choose("Three of a kind"))
+    screen = play([3, 3, 3, 4, 2], roll() + choose("Three of a kind"))
     assert screen.scores["Three of a kind"] == "9"
 
-    screen = play([5,5,2,5,2], roll() + choose("Three of a kind"))
+    screen = play([5, 5, 2, 5, 2], roll() + choose("Three of a kind"))
     assert screen.scores["Three of a kind"] == "15"
 
-    screen = play([6,6,6,6,6], roll() + choose("Three of a kind"))
+    screen = play([6, 6, 6, 6, 6], roll() + choose("Three of a kind"))
     assert screen.scores["Three of a kind"] == "18"
 
-    screen = play([5,5,5,1,5], roll() + choose("Three of a kind"))
+    screen = play([5, 5, 5, 1, 5], roll() + choose("Three of a kind"))
     assert screen.scores["Three of a kind"] == "15"
-#-------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------
+
 
 # Testing Four of a kind--------------------------------------------------------
 def test_four_of_a_kind(play):
-    screen = play([3,3,3,3,2], roll() + choose("Four of a kind"))
+    screen = play([3, 3, 3, 3, 2], roll() + choose("Four of a kind"))
     assert screen.scores["Four of a kind"] == "12"
 
-    screen = play([2,3,2,2,2], roll() + choose("Four of a kind"))
+    screen = play([2, 3, 2, 2, 2], roll() + choose("Four of a kind"))
     assert screen.scores["Four of a kind"] == "8"
 
-    screen = play([4,4,4,4,4], roll() + choose("Four of a kind"))
+    screen = play([4, 4, 4, 4, 4], roll() + choose("Four of a kind"))
     assert screen.scores["Four of a kind"] == "16"
-#-------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------
+
 
 # Testing Ones------------------------------------------------------------------
 def test_ones(play):
-    screen = play([1,2,3,4,5], roll() + choose("Ones"))
+    screen = play([1, 2, 3, 4, 5], roll() + choose("Ones"))
     assert screen.scores["Ones"] == "1"
 
-    screen = play([1,1,3,3,5], roll() + choose("Ones"))
+    screen = play([1, 1, 3, 3, 5], roll() + choose("Ones"))
     assert screen.scores["Ones"] == "2"
 
-    screen = play([1,2,2,1,1], roll() + choose("Ones"))
+    screen = play([1, 2, 2, 1, 1], roll() + choose("Ones"))
     assert screen.scores["Ones"] == "3"
 
-    screen = play([1,2,1,1,1], roll() + choose("Ones"))
+    screen = play([1, 2, 1, 1, 1], roll() + choose("Ones"))
     assert screen.scores["Ones"] == "4"
 
-    screen = play([1,1,1,1,1], roll() + choose("Ones"))
+    screen = play([1, 1, 1, 1, 1], roll() + choose("Ones"))
     assert screen.scores["Ones"] == "5"
-#-------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------
+
 
 # Testing Twos------------------------------------------------------------------
 def test_twos(play):
-    screen = play([2,1,3,4,5], roll() + choose("Twos"))
+    screen = play([2, 1, 3, 4, 5], roll() + choose("Twos"))
     assert screen.scores["Twos"] == "2"
 
-    screen = play([2,2,3,4,5], roll() + choose("Twos"))
+    screen = play([2, 2, 3, 4, 5], roll() + choose("Twos"))
     assert screen.scores["Twos"] == "4"
 
-    screen = play([2,3,2,2,3], roll() + choose("Twos"))
+    screen = play([2, 3, 2, 2, 3], roll() + choose("Twos"))
     assert screen.scores["Twos"] == "6"
 
-    screen = play([2,2,4,2,2], roll() + choose("Twos"))
+    screen = play([2, 2, 4, 2, 2], roll() + choose("Twos"))
     assert screen.scores["Twos"] == "8"
 
-    screen = play([2,2,2,2,2], roll() + choose("Twos"))
+    screen = play([2, 2, 2, 2, 2], roll() + choose("Twos"))
     assert screen.scores["Twos"] == "10"
-#-------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------
+
 
 # Testing Threes----------------------------------------------------------------
 def test_threes(play):
-    screen = play([3,1,2,4,5], roll() + choose("Threes"))
+    screen = play([3, 1, 2, 4, 5], roll() + choose("Threes"))
     assert screen.scores["Threes"] == "3"
 
-    screen = play([3,2,3,1,1], roll() + choose("Threes"))
+    screen = play([3, 2, 3, 1, 1], roll() + choose("Threes"))
     assert screen.scores["Threes"] == "6"
 
-    screen = play([3,3,2,3,2], roll() + choose("Threes"))
+    screen = play([3, 3, 2, 3, 2], roll() + choose("Threes"))
     assert screen.scores["Threes"] == "9"
 
-    screen = play([3,3,4,3,3], roll() + choose("Threes"))
+    screen = play([3, 3, 4, 3, 3], roll() + choose("Threes"))
     assert screen.scores["Threes"] == "12"
 
-    screen = play([3,3,3,3,3], roll() + choose("Threes"))
+    screen = play([3, 3, 3, 3, 3], roll() + choose("Threes"))
     assert screen.scores["Threes"] == "15"
-#-------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------
+
 
 # Testing Fours-----------------------------------------------------------------
 def test_fours(play):
-    screen = play([4,1,2,5,5], roll() + choose("Fours"))
+    screen = play([4, 1, 2, 5, 5], roll() + choose("Fours"))
     assert screen.scores["Fours"] == "4"
 
-    screen = play([4,2,4,5,5], roll() + choose("Fours"))
+    screen = play([4, 2, 4, 5, 5], roll() + choose("Fours"))
     assert screen.scores["Fours"] == "8"
 
-    screen = play([4,4,5,4,5], roll() + choose("Fours"))
+    screen = play([4, 4, 5, 4, 5], roll() + choose("Fours"))
     assert screen.scores["Fours"] == "12"
 
-    screen = play([4,4,4,5,4], roll() + choose("Fours"))
+    screen = play([4, 4, 4, 5, 4], roll() + choose("Fours"))
     assert screen.scores["Fours"] == "16"
 
-    screen = play([4,4,4,4,4], roll() + choose("Fours"))
+    screen = play([4, 4, 4, 4, 4], roll() + choose("Fours"))
     assert screen.scores["Fours"] == "20"
-#-------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------
+
 
 # Testing Fives-----------------------------------------------------------------
 def test_fives(play):
-    screen = play([5,1,2,3,4], roll() + choose("Fives"))
+    screen = play([5, 1, 2, 3, 4], roll() + choose("Fives"))
     assert screen.scores["Fives"] == "5"
 
-    screen = play([5,1,5,2,2], roll() + choose("Fives"))
+    screen = play([5, 1, 5, 2, 2], roll() + choose("Fives"))
     assert screen.scores["Fives"] == "10"
 
-    screen = play([5,5,5,1,1], roll() + choose("Fives"))
+    screen = play([5, 5, 5, 1, 1], roll() + choose("Fives"))
     assert screen.scores["Fives"] == "15"
 
-    screen = play([5,5,1,5,5], roll() + choose("Fives"))
+    screen = play([5, 5, 1, 5, 5], roll() + choose("Fives"))
     assert screen.scores["Fives"] == "20"
 
-    screen = play([5,5,5,5,5], roll() + choose("Fives"))
+    screen = play([5, 5, 5, 5, 5], roll() + choose("Fives"))
     assert screen.scores["Fives"] == "25"
-#-------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------
+
 
 # Testing Sixes-----------------------------------------------------------------
 def test_sixes(play):
-    screen = play([6,1,2,3,4], roll() + choose("Sixes"))
+    screen = play([6, 1, 2, 3, 4], roll() + choose("Sixes"))
     assert screen.scores["Sixes"] == "6"
 
-    screen = play([6,6,2,3,2], roll() + choose("Sixes"))
+    screen = play([6, 6, 2, 3, 2], roll() + choose("Sixes"))
     assert screen.scores["Sixes"] == "12"
 
-    screen = play([6,6,2,6,2], roll() + choose("Sixes"))
+    screen = play([6, 6, 2, 6, 2], roll() + choose("Sixes"))
     assert screen.scores["Sixes"] == "18"
 
-    screen = play([6,6,1,6,6], roll() + choose("Sixes"))
+    screen = play([6, 6, 1, 6, 6], roll() + choose("Sixes"))
     assert screen.scores["Sixes"] == "24"
 
-    screen = play([6,6,6,6,6], roll() + choose("Sixes"))
+    screen = play([6, 6, 6, 6, 6], roll() + choose("Sixes"))
     assert screen.scores["Sixes"] == "30"
-#-------------------------------------------------------------------------------
 
 
-
-
-
-
+# -------------------------------------------------------------------------------
