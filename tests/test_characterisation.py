@@ -357,3 +357,186 @@ def test_sixes(play):
 
 
 # -------------------------------------------------------------------------------
+
+
+def test_end_screen_low_score(play):
+    categories = [
+        "Ones",
+        "Twos",
+        "Threes",
+        "Fours",
+        "Fives",
+        "Sixes",
+        "One pair",
+        "Two pairs",
+        "Three of a kind",
+        "Four of a kind",
+        "Small straight",
+        "Large straight",
+        "Full house",
+        "Chance",
+        "Yatzy",
+    ]
+
+    dice = [1] * 75
+    actions = []
+
+    for category in categories:
+        actions += roll() + choose(category)
+
+    screen = play(dice, actions)
+
+    assert screen.final is not None
+    assert screen.verdict == "Better luck next time."
+
+
+def test_end_screen_not_bad(play):
+    categories = [
+        "Ones",
+        "Twos",
+        "Threes",
+        "Fours",
+        "Fives",
+        "Sixes",
+        "One pair",
+        "Two pairs",
+        "Three of a kind",
+        "Four of a kind",
+        "Small straight",
+        "Large straight",
+        "Full house",
+        "Chance",
+        "Yatzy",
+    ]
+
+    dice = [6, 6, 6, 6, 6] * 6 + [6, 6, 6, 6, 6] * 7 + [1, 2, 3, 4, 5] + [1, 2, 3, 4, 5]
+
+    actions = []
+    for category in categories:
+        actions += roll() + choose(category)
+
+    screen = play(dice, actions)
+
+    assert screen.verdict == "Not bad. The dice were against you."
+
+
+def test_end_screen_good_game(play):
+    categories = [
+        "Ones",
+        "Twos",
+        "Threes",
+        "Fours",
+        "Fives",
+        "Sixes",
+        "One pair",
+        "Two pairs",
+        "Three of a kind",
+        "Four of a kind",
+        "Small straight",
+        "Large straight",
+        "Full house",
+        "Chance",
+        "Yatzy",
+    ]
+    dice = [6] * 75
+    actions = []
+
+    for category in categories:
+        actions += roll() + choose(category)
+
+    screen = play(dice, actions)
+
+    assert screen.final == "218"
+    assert screen.verdict == "Good game."
+
+
+def test_end_screen_very_good(play):
+    categories = [
+        "Ones",
+        "Twos",
+        "Threes",
+        "Fours",
+        "Fives",
+        "Sixes",
+        "One pair",
+        "Two pairs",
+        "Three of a kind",
+        "Four of a kind",
+        "Small straight",
+        "Large straight",
+        "Full house",
+        "Chance",
+        "Yatzy",
+    ]
+    dice = (
+        [1] * 5
+        + [2] * 5
+        + [3] * 5
+        + [4] * 5
+        + [5] * 5
+        + [6] * 5
+        + [6] * 5
+        + [6] * 5
+        + [6] * 5
+        + [6] * 5
+        + [6] * 5
+        + [6] * 5
+        + [6] * 5
+        + [6] * 5
+        + [1, 2, 3, 4, 5]
+    )
+    actions = []
+
+    for category in categories:
+        actions += roll() + choose(category)
+
+    screen = play(dice, actions)
+
+    assert screen.final == "293"
+    assert screen.verdict == "Very good! The dice liked you."
+
+
+def test_end_screen_outstanding(play):
+    categories = [
+        "Ones",
+        "Twos",
+        "Threes",
+        "Fours",
+        "Fives",
+        "Sixes",
+        "One pair",
+        "Two pairs",
+        "Three of a kind",
+        "Four of a kind",
+        "Small straight",
+        "Large straight",
+        "Full house",
+        "Chance",
+        "Yatzy",
+    ]
+    dice = (
+        [1] * 5
+        + [2] * 5
+        + [3] * 5
+        + [4] * 5
+        + [5] * 5
+        + [6] * 5
+        + [6, 6, 5, 4, 3]
+        + [6, 6, 5, 5, 1]
+        + [6, 6, 6, 5, 4]
+        + [6, 6, 6, 6, 1]
+        + [1, 2, 3, 4, 5]
+        + [2, 3, 4, 5, 6]
+        + [6, 6, 6, 5, 5]
+        + [6, 6, 6, 6, 6]
+        + [6, 6, 6, 6, 6]
+    )
+    actions = []
+
+    for category in categories:
+        actions += roll() + choose(category)
+
+    screen = play(dice, actions)
+
+    assert screen.final == "374"
+    assert screen.verdict == "Outstanding! A score for the wall."
