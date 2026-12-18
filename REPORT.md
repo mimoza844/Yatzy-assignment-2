@@ -77,6 +77,13 @@ Regarding testing and evaluating whether the program calculates the score correc
 
 We found one bug while playing the game and another while reviewing the code. The first bug was easy to identify because the game always returned the lowest value of a pair, even though it was supposed to return the highest value when two pairs were present. The second bug was a little more difficult to reproduce while playing the game, as it only occurred when the score was exactly 63. However, we were able to identify it by reviewing the code.
 
+* ***Scoring of One pair***    -   The game always returns the value of the lowest pair when more than ***One pair*** is present.
+* ***Scoring of Bonus***       -   The ***Bonus*** is only awarded when total score of Ones-Sixes is more than 63, not when score is exactly 63.
+* ***Scoring of Full house***  -   Points should not be awarded for ***Full house*** when ***Five of a kind*** is present.
+* ***Scoring of Two pairs***   -   Points should not be awarded for ***Two pairs*** when both pairs consist of the same number, e.g. four 2s.
+
+
+
 ## How we worked
 
 <!--
