@@ -15,3 +15,7 @@ I added two tests for Large straight, two tests for Small straight, two tests fo
 I also discovered a glitch while making the five-of-a-kind test. The game awarded points for a Full house even though the dice did not meet the requirements.
 
 I wont publish this to github now since we made a deal not to publish the tests and instead to meet up on monday so we can discuss and see how we can publish all our tests together.
+
+## 18.12.2026
+
+I added a few more characterization tests for the different end screen messages while at the airport. 
