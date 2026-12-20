@@ -91,7 +91,22 @@ Phases 2–4, in short: the characterisation tests, how you split the code into 
 between them are (the names of the functions and the data they pass), and what each of you did with your part.
 Refer to commits where it helps. Say which bugs you fixed, and how the test came first.
 -->
+***Characterisation tests***
 
+Together, we had 34 test cases and we managed to reach a coverage of 92 %. All test cases passed. As a group, we decided that the achieved coverage was sufficient and agreed not to increase it more.
+
+***Test verification***
+
+The requirement is to change a number in the code, check that the test fails and then restore the original code. 
+To put this to the test, we temporarily changed the number of remaining rolls in the action_roll() method from self.r = self.r -1 to self.r = self.r -3
+
+As expected the test_holding_dice test failed. We received the result : [ 1,2, 3,4,5] when we were supposed to receive the result: [ 1,6,6,6,6]. This confirms that the test can detect errors.
+
+After restoring the original code the test passed again. 
+
+***Final quality check***
+
+To finalise the quality checks, we ran **`uv run poe check`**. All our 34 test cases passed.
 ## The numbers before and after
 
 <!--
